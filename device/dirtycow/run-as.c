@@ -26,7 +26,7 @@ int main(int argc, const char **argv)
 {
 	LOGV("uid %s %d", argv[0], getuid());
 
-	if (setresgid(0, 0, 0) || setresuid(0, 0, 0)) {
+	if (setgid(0) || setuid(0)) {
 		LOGV("setresgid/setresuid failed");
 	}
 
@@ -65,5 +65,5 @@ int main(int argc, const char **argv)
 	}
 
 	system("/system/bin/sh -i");
-
+	return 0;
 }

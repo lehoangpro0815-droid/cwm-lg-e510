@@ -1,5 +1,5 @@
 #!/bin/bash
-set -euxo pipefail
+set -exo pipefail
 
 export DEBIAN_FRONTEND=noninteractive
 export LC_ALL=C

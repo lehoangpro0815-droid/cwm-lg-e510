@@ -68,6 +68,10 @@ jobs:
           file device/lge/e510/kernel
           test -s device/lge/e510/kernel
 
+          mkdir -p device/lge/e510/flash_image
+          cp "$GITHUB_WORKSPACE/device/flash_image/Android.mk" device/lge/e510/flash_image/
+          cp "$GITHUB_WORKSPACE/device/flash_image/flash_image.c" device/lge/e510/flash_image/
+
       - name: Build recovery in legacy Ubuntu 12.04 container
         run: |
           set -euxo pipefail
@@ -83,16 +87,22 @@ jobs:
         run: |
           set -euxo pipefail
           IMG=cm7/out/target/product/e510/recovery.img
+          FI=$(find cm7/out/target/product/e510 -type f -name flash_image | head -n 1)
           test -s "$IMG"
-          ls -lh "$IMG"
-          file "$IMG"
-          sha256sum "$IMG" | tee recovery.img.sha256
+          test -n "$FI"
+          cp "$IMG" recovery.img
+          cp "$FI" flash_image
+          ls -lh recovery.img flash_image
+          file recovery.img flash_image
+          sha256sum recovery.img flash_image | tee recovery.img.sha256
 
       - name: Upload recovery image
         uses: actions/upload-artifact@v4
         with:
           name: cwm-5.0.2.8-e510
           path: |
-            cm7/out/target/product/e510/recovery.img
+            recovery.img
             recovery.img.sha256
+            flash_image
+            scripts/flash-recovery.sh
           if-no-files-found: error

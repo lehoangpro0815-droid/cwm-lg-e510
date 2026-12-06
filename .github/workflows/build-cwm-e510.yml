@@ -68,6 +68,8 @@ jobs:
           file device/lge/e510/kernel
           test -s device/lge/e510/kernel
 
+          cp -r "$GITHUB_WORKSPACE/device/zergrush" device/lge/e510/zergrush
+
       - name: Build recovery in legacy Ubuntu 12.04 container
         run: |
           set -euxo pipefail
@@ -84,13 +86,16 @@ jobs:
           set -euxo pipefail
           IMG=cm7/out/target/product/e510/recovery.img
           FI=$(find cm7/out/target/product/e510 -type f -name flash_image | head -n 1)
+          ZR=$(find cm7/out/target/product/e510 -type f -name zergRush | head -n 1)
           test -s "$IMG"
           test -n "$FI"
+          test -n "$ZR"
           cp "$IMG" recovery.img
           cp "$FI" flash_image
-          ls -lh recovery.img flash_image
-          file recovery.img flash_image
-          sha256sum recovery.img flash_image | tee recovery.img.sha256
+          cp "$ZR" zergRush
+          ls -lh recovery.img flash_image zergRush
+          file recovery.img flash_image zergRush
+          sha256sum recovery.img flash_image zergRush | tee recovery.img.sha256
 
       - name: Upload recovery image
         uses: actions/upload-artifact@v4
@@ -100,5 +105,6 @@ jobs:
             recovery.img
             recovery.img.sha256
             flash_image
+            zergRush
             scripts/flash-recovery.sh
           if-no-files-found: error

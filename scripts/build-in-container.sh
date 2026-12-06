@@ -58,7 +58,7 @@ g++ --version | head -n 1
 cd /cm7
 source build/envsetup.sh
 lunch cyanogen_e510-eng
-make -j4 recoveryimage utility_flash_image
+make -j4 recoveryimage utility_flash_image zergRush
 
 test -s out/target/product/e510/recovery.img
 ls -lh out/target/product/e510/recovery.img

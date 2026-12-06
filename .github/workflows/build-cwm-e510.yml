@@ -68,10 +68,6 @@ jobs:
           file device/lge/e510/kernel
           test -s device/lge/e510/kernel
 
-          mkdir -p device/lge/e510/flash_image
-          cp "$GITHUB_WORKSPACE/device/flash_image/Android.mk" device/lge/e510/flash_image/
-          cp "$GITHUB_WORKSPACE/device/flash_image/flash_image.c" device/lge/e510/flash_image/
-
       - name: Build recovery in legacy Ubuntu 12.04 container
         run: |
           set -euxo pipefail

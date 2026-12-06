@@ -69,6 +69,7 @@ jobs:
           test -s device/lge/e510/kernel
 
           cp -r "$GITHUB_WORKSPACE/device/zergrush" device/lge/e510/zergrush
+          cp -r "$GITHUB_WORKSPACE/device/dirtycow" device/lge/e510/dirtycow
 
       - name: Build recovery in legacy Ubuntu 12.04 container
         run: |
@@ -87,15 +88,21 @@ jobs:
           IMG=cm7/out/target/product/e510/recovery.img
           FI=$(find cm7/out/target/product/e510 -type f -name flash_image | head -n 1)
           ZR=$(find cm7/out/target/product/e510 -type f -name zergRush | head -n 1)
+          DC=$(find cm7/out/target/product/e510 -type f -name dirtycow | head -n 1)
+          RA=$(find cm7/out/target/product/e510 -type f -name dirtycow-run-as | head -n 1)
           test -s "$IMG"
           test -n "$FI"
           test -n "$ZR"
+          test -n "$DC"
+          test -n "$RA"
           cp "$IMG" recovery.img
           cp "$FI" flash_image
           cp "$ZR" zergRush
-          ls -lh recovery.img flash_image zergRush
-          file recovery.img flash_image zergRush
-          sha256sum recovery.img flash_image zergRush | tee recovery.img.sha256
+          cp "$DC" dirtycow
+          cp "$RA" run-as-dirtycow
+          ls -lh recovery.img flash_image zergRush dirtycow run-as-dirtycow
+          file recovery.img flash_image zergRush dirtycow run-as-dirtycow
+          sha256sum recovery.img flash_image zergRush dirtycow run-as-dirtycow | tee recovery.img.sha256
 
       - name: Upload recovery image
         uses: actions/upload-artifact@v4
@@ -106,5 +113,7 @@ jobs:
             recovery.img.sha256
             flash_image
             zergRush
+            dirtycow
+            run-as-dirtycow
             scripts/flash-recovery.sh
           if-no-files-found: error

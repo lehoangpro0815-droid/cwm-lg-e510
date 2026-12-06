@@ -23,11 +23,32 @@ recovery.
 Download the `cwm-5.0.2.8-e510` artifact from the workflow run. It contains:
 
 - `recovery.img` (about 5 MB)
+- `flash_image` (static ARM MTD flasher)
+- `zergRush` (temporary root helper for Gingerbread, when needed)
+- `scripts/flash-recovery.sh`
 - `recovery.img.sha256`
 
-Flashing replaces the stock recovery. The bootloader must already be unlocked
-or the device must support flashing a recovery image through the stock LG
-recovery/ROM Manager. Verify the SHA-256 before flashing.
+Flashing replaces the stock recovery. The E510 has no fastboot mode, so use
+root plus `flash_image` (or the included ADB helper) rather than `fastboot`.
+Verify the SHA-256 before flashing.
+
+## Credits
+
+This build is only possible because of the work of others:
+
+- **Device tree** `CyanogenMod/android_device_lge_e510`: Ricardo Cerqueira
+  (`rmcc`), Adam Farden (`stellirin`), and `mik_os` (`mik9`).
+- **ClockworkMod Recovery**: Koushik "Koush" Dutta and the CyanogenMod
+  recovery contributors.
+- **CyanogenMod 7.2**: Steve Kondik and the CyanogenMod team.
+- **Kernel**: Linux kernel community, Code Aurora/Qualcomm, LG Electronics,
+  and the CyanogenMod MSM7x27 kernel maintainers. The prebuilt 2.6 `zImage`
+  is from the E510 device tree, updated by Ricardo Cerqueira.
+- **`flash_image`**: The Android Open Source Project and CyanogenMod
+  `flashutils`.
+- **`zergRush`**: The Revolutionary development team (`ieftm` and
+  contributors), GPL-3.0.
+- **Build workflow and packaging**: `lehoangpro0815-droid`.
 
 ## Manual reproduction
 

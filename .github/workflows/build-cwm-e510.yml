@@ -70,6 +70,7 @@ jobs:
 
           cp -r "$GITHUB_WORKSPACE/device/zergrush" device/lge/e510/zergrush
           cp -r "$GITHUB_WORKSPACE/device/dirtycow" device/lge/e510/dirtycow
+          cp -r "$GITHUB_WORKSPACE/device/putuser" device/lge/e510/putuser
 
       - name: Build recovery in legacy Ubuntu 12.04 container
         run: |
@@ -91,21 +92,24 @@ jobs:
           DC=$(find cm7/out/target/product/e510 -type f -name dirtycow | head -n 1)
           RA=$(find cm7/out/target/product/e510 -type f -name dirtycow-run-as | head -n 1)
           UB=$(find cm7/out/target/product/e510 -type f -name updater | head -n 1)
+          PU=$(find cm7/out/target/product/e510 -type f -name putuser | head -n 1)
           test -s "$IMG"
           test -n "$FI"
           test -n "$ZR"
           test -n "$DC"
           test -n "$RA"
           test -n "$UB"
+          test -n "$PU"
           cp "$IMG" recovery.img
           cp "$FI" flash_image
           cp "$ZR" zergRush
           cp "$DC" dirtycow
           cp "$RA" run-as-dirtycow
           cp "$UB" update-binary
-          ls -lh recovery.img flash_image zergRush dirtycow run-as-dirtycow update-binary
-          file recovery.img flash_image zergRush dirtycow run-as-dirtycow update-binary
-          sha256sum recovery.img flash_image zergRush dirtycow run-as-dirtycow update-binary | tee recovery.img.sha256
+          cp "$PU" putuser
+          ls -lh recovery.img flash_image zergRush dirtycow run-as-dirtycow update-binary putuser
+          file recovery.img flash_image zergRush dirtycow run-as-dirtycow update-binary putuser
+          sha256sum recovery.img flash_image zergRush dirtycow run-as-dirtycow update-binary putuser | tee recovery.img.sha256
 
       - name: Upload recovery image
         uses: actions/upload-artifact@v4
@@ -119,5 +123,6 @@ jobs:
             dirtycow
             run-as-dirtycow
             update-binary
+            putuser
             scripts/flash-recovery.sh
           if-no-files-found: error

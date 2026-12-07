@@ -90,7 +90,7 @@ jobs:
           ZR=$(find cm7/out/target/product/e510 -type f -name zergRush | head -n 1)
           DC=$(find cm7/out/target/product/e510 -type f -name dirtycow | head -n 1)
           RA=$(find cm7/out/target/product/e510 -type f -name dirtycow-run-as | head -n 1)
-          UB=$(find cm7/out/target/product/e510 -type f -name update-binary | head -n 1)
+          UB=$(find cm7/out/target/product/e510 -type f -name updater | head -n 1)
           test -s "$IMG"
           test -n "$FI"
           test -n "$ZR"
